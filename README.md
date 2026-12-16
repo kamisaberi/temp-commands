@@ -32,7 +32,7 @@ Note that because `10.50.0.0/24` is an isolated internal LAN segment, **do not**
 
 #### On `VM-1` (Sentinel Manager — `10.50.0.10/24`)
 ```bash
-LAN_IF="ens34"   # Replace with your actual LAN interface from `ip -br link`
+LAN_IF="ens37"   # Replace with your actual LAN interface from `ip -br link`
 sudo tee /etc/netplan/99-sentinel-lan.yaml << EOF
 network:
   version: 2
@@ -49,7 +49,7 @@ ip -br -4 addr show dev "${LAN_IF}"
 
 #### On `VM-2` (Sentinel Client #1 IT/Canary — `10.50.0.20/24`)
 ```bash
-LAN_IF="ens34"   # Replace with your actual LAN interface from `ip -br link`
+LAN_IF="ens37"   # Replace with your actual LAN interface from `ip -br link`
 sudo tee /etc/netplan/99-sentinel-lan.yaml << EOF
 network:
   version: 2
@@ -66,7 +66,7 @@ ip -br -4 addr show dev "${LAN_IF}"
 
 #### On `VM-3` (Sentinel Client #2 OT/CPS — `10.50.0.30/24`)
 ```bash
-LAN_IF="ens34"   # Replace with your actual LAN interface from `ip -br link`
+LAN_IF="ens37"   # Replace with your actual LAN interface from `ip -br link`
 sudo tee /etc/netplan/99-sentinel-lan.yaml << EOF
 network:
   version: 2
